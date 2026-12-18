@@ -1,0 +1,18 @@
+[project]
+name = "advent-of-code-2026"
+version = "0.1.0"
+description = "Personal AOC answers"
+readme = "README.md"
+requires-python = "==3.16.*"
+dependencies = [
+    "pytest>=9.2.0",
+]
+
+#[tool.uv]
+#package = true
+
+#[tool.setuptools]
+#packages = ["utils"]
+
+[tool.pytest.ini_options]
+markers = ["slow: for tests that take >=1s"]
