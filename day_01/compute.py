@@ -6,18 +6,20 @@ from operator import itemgetter
 from pathlib import Path
 from typing import Self
 
+from utils.operations import mult
+
 
 @dataclass(frozen=True)
 class Inventory:
     items: Mapping[int, int]
 
-    def top_used(self, n: int) -> tuple[int, ...]:
+    def usage(self, n: int, *, most_used: bool = True) -> tuple[int, ...]:
         return tuple(
             item[0]
             for item in sorted(
                 self.items.items(),
                 key=itemgetter(1),
-                reverse=True,
+                reverse=most_used,
             )[:n]
         )
 
@@ -38,15 +40,17 @@ class Inventory:
 
 
 def q1(inventory: Inventory) -> int:
-    score = 1
-    for top in inventory.top_used(3):
-        score *= top
-    return score
+    return mult(*inventory.usage(3))
+
+
+def q2(inventory: Inventory) -> int:
+    return mult(*inventory.usage(3, most_used=False))
 
 
 def main(filename: Path):
     inventory = Inventory.from_file(filename)
     print(f"Part 1: {q1(inventory)}")
+    print(f"Part 2: {q2(inventory)}")
 
 
 if __name__ == "__main__":

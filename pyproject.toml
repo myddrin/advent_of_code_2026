@@ -8,11 +8,11 @@ dependencies = [
     "pytest>=9.2.0",
 ]
 
-#[tool.uv]
-#package = true
+[tool.uv]
+package = true
 
-#[tool.setuptools]
-#packages = ["utils"]
+[tool.setuptools]
+packages = ["utils"]
 
 [tool.pytest.ini_options]
 markers = ["slow: for tests that take >=1s"]

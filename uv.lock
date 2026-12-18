@@ -5,7 +5,7 @@ requires-python = "==3.16.*"
 [[package]]
 name = "advent-of-code-2026"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "pytest" },
 ]
